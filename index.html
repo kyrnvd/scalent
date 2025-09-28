@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Minat Bakat EduTeam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FFFFFF; /* White */
+            color: #000000; /* Black */
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #F5F5F5; /* Light gray */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #000000; /* Black */
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #000000;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #333333;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #FFFFFF;
+            border: 1px solid #CCCCCC;
+            border-radius: 5px;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .option {
+            margin-bottom: 5px;
+        }
+        #results {
+            display: none;
+            text-align: center;
+        }
+        #quiz {
+            display: none;
+        }
+        #nextBtn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tes Minat Bakat EduTeam</h1>
+        <div id="intro">
+            <p>Sebelum memulai tes, isi data berikut:</p>
+            <form id="userForm">
+                <label for="name">Nama:</label>
+                <input type="text" id="name" required>
+                <label for="class">Kelas:</label>
+                <input type="text" id="class" required>
+                <label for="subject">Minat Mapel:</label>
+                <select id="subject" required>
+                    <option value="">Pilih</option>
+                    <option value="Matematika">Matematika</option>
+                    <option value="Fisika">Fisika</option>
+                    <option value="Kimia">Kimia</option>
+                    <option value="Biologi">Biologi</option>
+                    <option value="Geografi">Geografi</option>
+                    <option value="Ekonomi">Ekonomi</option>
+                    <option value="Sosiologi">Sosiologi</option>
+                    <option value="Informatika">Informatika</option>
+                    <option value="Astronomi">Astronomi</option>
+                </select>
+                <button type="submit">Mulai Tes</button>
+            </form>
+        </div>
+        <div id="quiz">
+            <h2 id="questionTitle">Soal 1 dari 30</h2>
+            <form id="quizForm">
+                <!-- Questions will be inserted here by JS -->
+            </form>
+            <button id="nextBtn">Lanjut</button>
+            <button id="submitQuiz" style="display:none;">Kirim Jawaban</button>
+        </div>
+        <div id="results">
+            <h2>Hasil Tes</h2>
+            <p id="resultText"></p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Logician (1-8)
+            { question: "Kalau lagi gabut, kamu lebih suka…", options: [
+                { text: "Main game strategi/logic", score: 5, section: "Logician" },
+                { text: "Baca artikel sains", score: 4, section: "Logician" },
+                { text: "Nonton dokumenter tentang alam", score: 3, section: "Logician" },
+                { text: "Diskusi isu sosial/ekonomi", score: 2, section: "Logician" }
+            ]},
+            { question: "Saat ngadepin soal sulit, biasanya kamu…", options: [
+                { text: "Cari pola atau rumus", score: 5, section: "Logician" },
+                { text: "Coba eksperimen kecil", score: 4, section: "Logician" },
+                { text: "Lihat hubungannya sama kehidupan nyata", score: 3, section: "Logician" },
+                { text: "Tanya pendapat teman", score: 2, section: "Logician" }
+            ]},
+            { question: "Mana yang paling bikin kamu excited?", options: [
+                { text: "Robot bisa jalan otomatis", score: 5, section: "Logician" },
+                { text: "Tumbuhan bisa tumbuh lebih cepat", score: 4, section: "Logician" },
+                { text: "Fenomena langit kayak gerhana", score: 3, section: "Logician" },
+                { text: "Strategi bisnis sukses", score: 2, section: "Logician" }
+            ]},
+            { question: "Kalau dikasih proyek coding, kamu lebih suka…", options: [
+                { text: "Buat algoritma baru", score: 5, section: "Logician" },
+                { text: "Debug error", score: 4, section: "Logician" },
+                { text: "Desain UI", score: 3, section: "Logician" },
+                { text: "Diskusi ide bisnis", score: 2, section: "Logician" }
+            ]},
+            { question: "Film apa yang lebih kamu pilih?", options: [
+                { text: "Tentang matematika dan logika", score: 5, section: "Logician" },
+                { text: "Eksperimen fisika", score: 4, section: "Logician" },
+                { text: "Perjalanan luar angkasa", score: 3, section: "Logician" },
+                { text: "Drama sosial", score: 2, section: "Logician" }
+            ]},
+            { question: "Kalau ada waktu luang, kamu lebih suka…", options: [
+                { text: "Belajar bahasa pemrograman", score: 5, section: "Logician" },
+                { text: "Baca buku fisika", score: 4, section: "Logician" },
+                { text: "Observasi bintang", score: 3, section: "Logician" },
+                { text: "Baca berita ekonomi", score: 2, section: "Logician" }
+            ]},
+            { question: "Soal apa yang paling kamu suka?", options: [
+                { text: "Matematika logika", score: 5, section: "Logician" },
+                { text: "Fisika teori", score: 4, section: "Logician" },
+                { text: "Biologi eksperimen", score: 3, section: "Logician" },
+                { text: "Ekonomi analisis", score: 2, section: "Logician" }
+            ]},
+            { question: "Kalau bisa punya superpower, apa?", options: [
+                { text: "Kalkulasi instan", score: 5, section: "Logician" },
+                { text: "Manipulasi energi", score: 4, section: "Logician" },
+                { text: "Komunikasi dengan alam", score: 3, section: "Logician" },
+                { text: "Pengaruh sosial", score: 2, section: "Logician" }
+            ]},
+            // Cosmoterra (9-16)
+            { question: "Kalau dikasih waktu seharian, kamu pilih…", options: [
+                { text: "Ngoding atau main puzzle", score: 2, section: "Cosmoterra" },
+                { text: "Observasi bintang/planet", score: 5, section: "Cosmoterra" },
+                { text: "Analisis tanah/batuan di sekitar rumah", score: 4, section: "Cosmoterra" },
+                { text: "Nonton debat ekonomi", score: 3, section: "Cosmoterra" }
+            ]},
+            { question: "Fenomena mana yang paling bikin penasaran?", options: [
+                { text: "Hukum Newton", score: 2, section: "Cosmoterra" },
+                { text: "Gunung meletus", score: 4, section: "Cosmoterra" },
+                { text: "Perubahan iklim global", score: 5, section: "Cosmoterra" },
+                { text: "Harga barang naik turun", score: 3, section: "Cosmoterra" }
+            ]},
+            { question: "Kalau jalan-jalan, kamu lebih suka…", options: [
+                { text: "Kunjungi museum teknologi", score: 2, section: "Cosmoterra" },
+                { text: "Naik gunung", score: 4, section: "Cosmoterra" },
+                { text: "Pantai atau laut", score: 5, section: "Cosmoterra" },
+                { text: "Kota besar", score: 3, section: "Cosmoterra" }
+            ]},
+            { question: "Buku apa yang lebih kamu pilih?", options: [
+                { text: "Tentang AI", score: 2, section: "Cosmoterra" },
+                { text: "Geologi bumi", score: 4, section: "Cosmoterra" },
+                { text: "Astronomi", score: 5, section: "Cosmoterra" },
+                { text: "Bisnis", score: 3, section: "Cosmoterra" }
+            ]},
+            { question: "Kalau ada proyek sekolah, kamu pilih…", options: [
+                { text: "Buat aplikasi", score: 2, section: "Cosmoterra" },
+                { text: "Studi lapangan geografi", score: 4, section: "Cosmoterra" },
+                { text: "Observasi cuaca", score: 5, section: "Cosmoterra" },
+                { text: "Survei ekonomi", score: 3, section: "Cosmoterra" }
+            ]},
+            { question: "Fenomena alam apa yang paling keren?", options: [
+                { text: "Robotika", score: 2, section: "Cosmoterra" },
+                { text: "Gempa bumi", score: 4, section: "Cosmoterra" },
+                { text: "Aurora borealis", score: 5, section: "Cosmoterra" },
+                { text: "Inflasi", score: 3, section: "Cosmoterra" }
+            ]},
+            { question: "Kalau liburan, tujuan mana?", options: [
+                { text: "Silicon Valley", score: 2, section: "Cosmoterra" },
+                { text: "Pegunungan", score: 4, section: "Cosmoterra" },
+                { text: "Pantai tropis", score: 5, section: "Cosmoterra" },
+                { text: "Kota metropolitan", score: 3, section: "Cosmoterra" }
+            ]},
+            { question: "Apa yang paling bikin kamu tertarik?", options: [
+                { text: "Teknologi masa depan", score: 2, section: "Cosmoterra" },
+                { text: "Evolusi bumi", score: 4, section: "Cosmoterra" },
+                { text: "Galaksi", score: 5, section: "Cosmoterra" },
+                { text: "Pasar saham", score: 3, section: "Cosmoterra" }
+            ]},
+            // Medice (17-23)
+            { question: "Kalau ada lab lengkap, kamu paling pengen…", options: [
+                { text: "Uji coba larutan dan warnanya", score: 5, section: "Medice" },
+                { text: "Mengamati sel lewat mikroskop", score: 4, section: "Medice" },
+                { text: "Hitung pola data percobaan", score: 3, section: "Medice" },
+                { text: "Diskusi dampak ekonomi percobaan", score: 2, section: "Medice" }
+            ]},
+            { question: "Film dokumenter apa yang lebih kamu pilih?", options: [
+                { text: "Tentang percobaan kimia seru", score: 5, section: "Medice" },
+                { text: "Kehidupan hewan/tumbuhan unik", score: 4, section: "Medice" },
+                { text: "Teknologi komputer terbaru", score: 3, section: "Medice" },
+                { text: "Kehidupan masyarakat desa", score: 2, section: "Medice" }
+            ]},
+            { question: "Kalau eksplorasi, kamu lebih suka…", options: [
+                { text: "Reaksi kimia", score: 5, section: "Medice" },
+                { text: "Anatomi hewan", score: 4, section: "Medice" },
+                { text: "Data analisis", score: 3, section: "Medice" },
+                { text: "Studi sosial", score: 2, section: "Medice" }
+            ]},
+            { question: "Buku mana yang lebih menarik?", options: [
+                { text: "Kimia organik", score: 5, section: "Medice" },
+                { text: "Biologi molekuler", score: 4, section: "Medice" },
+                { text: "Statistik", score: 3, section: "Medice" },
+                { text: "Psikologi", score: 2, section: "Medice" }
+            ]},
+            { question: "Kalau proyek lab, fokus apa?", options: [
+                { text: "Sintesis zat", score: 5, section: "Medice" },
+                { text: "Pertumbuhan sel", score: 4, section: "Medice" },
+                { text: "Analisis hasil", score: 3, section: "Medice" },
+                { text: "Dampak sosial", score: 2, section: "Medice" }
+            ]},
+            { question: "Apa yang paling bikin penasaran?", options: [
+                { text: "Struktur atom", score: 5, section: "Medice" },
+                { text: "Ekosistem", score: 4, section: "Medice" },
+                { text: "Algoritma", score: 3, section: "Medice" },
+                { text: "Kebijakan", score: 2, section: "Medice" }
+            ]},
+            { question: "Kalau riset, topik apa?", options: [
+                { text: "Obat baru", score: 5, section: "Medice" },
+                { text: "Genetik", score: 4, section: "Medice" },
+                { text: "Model matematika", score: 3, section: "Medice" },
+                { text: "Ekonomi kesehatan", score: 2, section: "Medice" }
+            ]},
+            // Moner (24-30)
+            { question: "Kalau sekolah bikin project, kamu lebih suka…", options: [
+                { text: "Cari sponsor & atur budget", score: 5, section: "Moner" },
+                { text: "Buat poster/edukasi publik", score: 4, section: "Moner" },
+                { text: "Analisis data numerik", score: 3, section: "Moner" },
+                { text: "Eksperimen di lab", score: 2, section: "Moner" }
+            ]},
+            { question: "Menurutmu masalah paling urgent di sekolah?", options: [
+                { text: "Anggaran & keuangan", score: 5, section: "Moner" },
+                { text: "Hubungan antar siswa", score: 4, section: "Moner" },
+                { text: "Kurangnya minat di sains", score: 3, section: "Moner" },
+                { text: "Kurangnya kegiatan alam", score: 2, section: "Moner" }
+            ]},
+            { question: "Kalau debat, topik apa?", options: [
+                { text: "Reformasi ekonomi", score: 5, section: "Moner" },
+                { text: "Pendidikan sosial", score: 4, section: "Moner" },
+                { text: "Teknologi", score: 3, section: "Moner" },
+                { text: "Lingkungan", score: 2, section: "Moner" }
+            ]},
+            { question: "Buku mana yang lebih kamu suka?", options: [
+                { text: "Ekonomi makro", score: 5, section: "Moner" },
+                { text: "Sosiologi masyarakat", score: 4, section: "Moner" },
+                { text: "Matematika", score: 3, section: "Moner" },
+                { text: "Biologi", score: 2, section: "Moner" }
+            ]},
+            { question: "Kalau organisasi, peran apa?", options: [
+                { text: "Bendahara", score: 5, section: "Moner" },
+                { text: "Koordinator acara", score: 4, section: "Moner" },
+                { text: "Analis data", score: 3, section: "Moner" },
+                { text: "Teknisi", score: 2, section: "Moner" }
+            ]},
+            { question: "Apa yang paling penting di masyarakat?", options: [
+                { text: "Kesejahteraan ekonomi", score: 5, section: "Moner" },
+                { text: "Harmoni sosial", score: 4, section: "Moner" },
+                { text: "Inovasi sains", score: 3, section: "Moner" },
+                { text: "Konservasi alam", score: 2, section: "Moner" }
+            ]},
+            { question: "Kalau riset sosial, fokus apa?", options: [
+                { text: "Dampak inflasi", score: 5, section: "Moner" },
+                { text: "Dinamika kelompok", score: 4, section: "Moner" },
+                { text: "Statistik populasi", score: 3, section: "Moner" },
+                { text: "Eksperimen lab", score: 2, section: "Moner" }
+            ]}
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const userForm = document.getElementById('userForm');
+            const quizForm = document.getElementById('quizForm');
+            const submitQuiz = document.getElementById('submitQuiz');
+            const nextBtn = document.getElementById('nextBtn');
+            const intro = document.getElementById('intro');
+            const quiz = document.getElementById('quiz');
+            const results = document.getElementById('results');
+            const resultText = document.getElementById('resultText');
+            const questionTitle = document.getElementById('questionTitle');
+
+            let currentQuestionIndex = 0;
+
+            // Check if already taken
+            if (localStorage.getItem('quizCompleted')) {
+                alert('Anda sudah mengerjakan tes ini.');
+                return;
+            }
+
+            // Generate quiz questions
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `question${index}`;
+                questionDiv.innerHTML = `<p>${index + 1}. ${q.question}</p>`;
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                q.options.forEach((opt, optIndex) => {
+                    const label = document.createElement('label');
+                    label.className = 'option';
+                    label.innerHTML = `<input type="radio" name="q${index}" value="${opt.score}" data-section="${opt.section}"> ${String.fromCharCode(65 + optIndex)}. ${opt.text}`;
+                    optionsDiv.appendChild(label);
+                });
+                questionDiv.appendChild(optionsDiv);
+                quizForm.appendChild(questionDiv);
+                if (index !== 0) {
+                    questionDiv.style.display = 'none';
+                }
+            });
+
+            // Handle user form submit
+            userForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const classVal = document.getElementById('class').value;
+                const subject = document.getElementById('subject').value;
+                localStorage.setItem('userData', JSON.stringify({ name, class: classVal, subject }));
+                intro.style.display = 'none';
+                quiz.style.display = 'block';
+                nextBtn.style.display = 'inline-block';
+            });
+
+            // Handle next button
+            nextBtn.addEventListener('click', function() {
+                const currentQuestion = document.getElementById(`question${currentQuestionIndex}`);
+                const selected = currentQuestion.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+                if (!selected) {
+                    alert('Jawab soal ini dulu!');
+                    return;
+                }
+                currentQuestion.style.display = 'none';
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    document.getElementById(`question${currentQuestionIndex}`).style.display = 'block';
+                    questionTitle.textContent = `Soal ${currentQuestionIndex + 1} dari 30`;
+                    if (currentQuestionIndex === questions.length - 1) {
+                        nextBtn.style.display = 'none';
+                        submitQuiz.style.display = 'inline-block';
+                    }
+                }
+            });
+
+            // Handle quiz submit
+            submitQuiz.addEventListener('click', function() {
+                const scores = { Logician: 0, Cosmoterra: 0, Medice: 0, Moner: 0 };
+                let allAnswered = true;
+                questions.forEach((q, index) => {
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    if (!selected) {
+                        allAnswered = false;
+                        return;
+                    }
+                    const section = selected.getAttribute('data-section');
+                    scores[section] += parseInt(selected.value);
+                });
+                if (!allAnswered) {
+                    alert('Jawab semua soal!');
+                    return;
+                }
+
+                // Calculate percentages
+                const maxScores = { Logician: 40, Cosmoterra: 40, Medice: 35, Moner: 35 };
+                const percentages = {};
+                for (let team in scores) {
+                    percentages[team] = (scores[team] / maxScores[team]) * 100;
+                }
+
+                // Determine recommendation
+                const sorted = Object.entries(percentages).sort((a, b) => b[1] - a[1]);
+                let recommendation = sorted[0][0];
+                let range = percentages[recommendation] >= 80 ? 'kuat' : percentages[recommendation] >= 60 ? 'sedang' : 'lemah';
+
+                // Handle ties
+                if (sorted[0][1] === sorted[1][1]) {
+                    // Same score, check range
+                    const range1 = percentages[sorted[0][0]] >= 80 ? 'kuat' : percentages[sorted[0][0]] >= 60 ? 'sedang' : 'lemah';
+                    const range2 = percentages[sorted[1][0]] >= 80 ? 'kuat' : percentages[sorted[1][0]] >= 60 ? 'sedang' : 'lemah';
+                    if (range1 === 'kuat' && range2 !== 'kuat') {
+                        // Keep first
+                    } else if (range2 === 'kuat' && range1 !== 'kuat') {
+                        recommendation = sorted[1][0];
+                        range = range2;
+                    } else {
+                        // Ask preference, but since automated, show both
+                        recommendation = `${sorted[0][0]} atau ${sorted[1][0]} (keduanya ${range1})`;
+                    }
+                }
+
+                // Store completion locally
+                localStorage.setItem('quizCompleted', 'true');
+                localStorage.setItem('scores', JSON.stringify(scores));
+
+                // Send data to server for collection (replace with your endpoint, e.g., Formspree or backend API)
+                const userData = JSON.parse(localStorage.getItem('userData'));
+                const quizData = {
+                    name: userData.name,
+                    class: userData.class,
+                    subject: userData.subject,
+                    scores: scores,
+                    percentages: percentages,
+                    recommendation: recommendation,
+                    range: range,
+                    timestamp: new Date().toISOString()
+                };
+                fetch('https://formspree.io/f/YOUR_FORM_ID', {  // Replace YOUR_FORM_ID with your Formspree form ID
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(quizData)
+                }).then(response => {
+                    if (response.ok) {
+                        console.log('Data sent successfully');
+                    } else {
+                        console.log('Failed to send data');
+                    }
+                }).catch(error => {
+                    console.error('Error sending data:', error);
+                });
+
+                // Display results
+                resultText.innerHTML = `Hai ${userData.name}, kelas ${userData.class}, minat ${userData.subject}.<br>Rekomendasi: ${recommendation} (${range}).<br>Skor: Logician ${scores.Logician}/40, Cosmoterra ${scores.Cosmoterra}/40, Medice ${scores.Medice}/35, Moner ${scores.Moner}/35.<br><p style="font-size: 12px;">Terima kasih! Data Anda telah dikirim untuk analisis.</p>`;
+                quiz.style.display = 'none';
+                results.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
